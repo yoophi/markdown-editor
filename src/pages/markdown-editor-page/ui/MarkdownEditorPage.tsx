@@ -1,7 +1,7 @@
-import { ResetDocumentButton } from "../../../features/reset-document";
-import { VimModeToggle } from "../../../features/vim-mode-toggle";
-import { EditorPane } from "../../../widgets/editor-pane";
-import { PreviewPane } from "../../../widgets/preview-pane";
+import { ResetDocumentButton } from "@features/reset-document";
+import { VimModeToggle } from "@features/vim-mode-toggle";
+import { EditorPane } from "@widgets/editor-pane";
+import { PreviewPane } from "@widgets/preview-pane";
 
 export function MarkdownEditorPage() {
   return (

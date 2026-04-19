@@ -1,10 +1,9 @@
 use serde::Serialize;
-use tauri::State;
 
 use crate::application::use_cases::DocumentSummary;
-use crate::AppState;
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct DocumentSummaryResponse {
     title: String,
     word_count: usize,
@@ -19,9 +18,4 @@ impl From<DocumentSummary> for DocumentSummaryResponse {
             has_mermaid: summary.has_mermaid,
         }
     }
-}
-
-#[tauri::command]
-pub fn get_sample_document_summary(state: State<'_, AppState>) -> DocumentSummaryResponse {
-    state.document_service.sample_summary().into()
 }

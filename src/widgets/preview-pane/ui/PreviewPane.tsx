@@ -3,9 +3,9 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
-import { useEditorStore } from "../../../entities/document";
-import { MermaidBlock } from "../../../shared/lib/markdown";
-import { ScrollArea } from "../../../shared/ui";
+import { useEditorStore } from "@entities/document";
+import { MermaidBlock } from "@shared/lib/markdown";
+import { ScrollArea } from "@shared/ui";
 
 type CodeProps = {
   inline?: boolean;

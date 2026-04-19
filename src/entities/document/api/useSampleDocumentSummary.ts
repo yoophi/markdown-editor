@@ -1,5 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
-import { getSampleDocumentSummary } from "../../../shared/api/tauriClient";
+import { invokeTauriCommand } from "@shared/api";
+
+export type SampleDocumentSummary = {
+  title: string;
+  wordCount: number;
+  hasMermaid: boolean;
+};
+
+function getSampleDocumentSummary() {
+  return invokeTauriCommand<SampleDocumentSummary>(
+    "get_sample_document_summary",
+  );
+}
 
 export function useSampleDocumentSummary() {
   return useQuery({

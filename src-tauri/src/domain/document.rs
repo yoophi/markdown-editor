@@ -10,10 +10,6 @@ impl Document {
         }
     }
 
-    pub fn content(&self) -> &str {
-        &self.content
-    }
-
     pub fn title(&self) -> String {
         self.content
             .lines()

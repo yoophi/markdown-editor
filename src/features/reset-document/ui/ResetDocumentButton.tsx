@@ -1,5 +1,5 @@
-import { useEditorStore } from "../../../entities/document";
-import { Button } from "../../../shared/ui";
+import { useEditorStore } from "@entities/document";
+import { Button } from "@shared/ui";
 
 export function ResetDocumentButton() {
   const resetMarkdown = useEditorStore((state) => state.resetMarkdown);

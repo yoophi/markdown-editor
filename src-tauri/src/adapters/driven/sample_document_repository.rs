@@ -1,4 +1,4 @@
-use crate::application::ports::DocumentRepository;
+use crate::application::ports::document_repository::DocumentRepository;
 use crate::domain::document::Document;
 
 #[derive(Clone, Copy, Debug, Default)]

@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from "react";
-import { cn } from "../lib/utils";
+import { cn } from "@shared/lib/utils";
 
 type SwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
   label?: string;

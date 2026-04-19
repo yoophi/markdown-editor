@@ -3,8 +3,8 @@ import { EditorView } from "@codemirror/view";
 import { vim } from "@replit/codemirror-vim";
 import CodeMirror from "@uiw/react-codemirror";
 import { useMemo } from "react";
-import { useEditorStore } from "../../../entities/document";
-import { Badge } from "../../../shared/ui";
+import { useEditorStore } from "@entities/document";
+import { Badge } from "@shared/ui";
 
 const editorTheme = EditorView.theme({
   "&": {

@@ -1,11 +1,8 @@
-import { invoke } from "@tauri-apps/api/core";
+import { invoke, type InvokeArgs } from "@tauri-apps/api/core";
 
-export type SampleDocumentSummary = {
-  title: string;
-  word_count: number;
-  has_mermaid: boolean;
-};
-
-export function getSampleDocumentSummary() {
-  return invoke<SampleDocumentSummary>("get_sample_document_summary");
+export function invokeTauriCommand<T>(
+  command: string,
+  args?: InvokeArgs,
+): Promise<T> {
+  return invoke<T>(command, args);
 }
