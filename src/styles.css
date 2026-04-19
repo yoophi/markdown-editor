@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.cm-editor {
+  height: 100%;
+}
+
+.cm-focused {
+  outline: none !important;
+}
+
+.cm-panels-bottom {
+  border-top: 1px solid #1e293b !important;
+}
+
+.cm-vim-panel {
+  min-height: 28px;
+  background: #020617;
+  color: #cbd5e1;
+  font-family: JetBrains Mono, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 28px;
+  padding: 0 12px;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
