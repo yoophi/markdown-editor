@@ -5,10 +5,10 @@ import { PreviewPane } from "../../../widgets/preview-pane";
 
 export function MarkdownEditorPage() {
   return (
-    <main className="flex h-screen min-h-[520px] flex-col overflow-hidden bg-slate-950 text-slate-100">
-      <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-4">
+    <main className="flex h-screen min-h-[520px] flex-col overflow-hidden bg-background text-foreground">
+      <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b px-4">
         <div className="min-w-0">
-          <h1 className="truncate text-sm font-semibold tracking-wide text-slate-100">
+          <h1 className="truncate text-sm font-semibold tracking-wide">
             Markdown Editor
           </h1>
         </div>

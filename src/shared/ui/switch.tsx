@@ -17,11 +17,13 @@ export function Switch({ className, label, checked, ...props }: SwitchProps) {
           className="peer sr-only"
           {...props}
         />
-        <span className="absolute inset-0 rounded-full border border-slate-700 bg-slate-900 transition-colors peer-checked:border-cyan-500 peer-checked:bg-cyan-500/25 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-400" />
-        <span className="absolute left-0.5 h-4 w-4 rounded-full bg-slate-400 transition-transform peer-checked:translate-x-4 peer-checked:bg-cyan-300" />
+        <span className="absolute inset-0 rounded-full border border-input bg-input transition-colors peer-checked:bg-primary peer-focus-visible:ring-1 peer-focus-visible:ring-ring" />
+        <span className="absolute left-0.5 h-4 w-4 rounded-full bg-background shadow-sm transition-transform peer-checked:translate-x-4 peer-checked:bg-primary-foreground" />
       </span>
       {label ? (
-        <span className="text-xs font-medium text-slate-300">{label}</span>
+        <span className="text-xs font-medium text-muted-foreground">
+          {label}
+        </span>
       ) : null}
     </label>
   );

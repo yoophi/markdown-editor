@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "../lib/utils";
 
 type ButtonVariant = "default" | "outline" | "ghost";
-type ButtonSize = "sm" | "default";
+type ButtonSize = "sm" | "default" | "icon";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
@@ -11,16 +11,16 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variants: Record<ButtonVariant, string> = {
   default:
-    "bg-slate-100 text-slate-950 shadow-sm hover:bg-slate-200 focus-visible:ring-slate-300",
+    "bg-primary text-primary-foreground shadow hover:bg-primary/90",
   outline:
-    "border border-slate-700 bg-slate-950 text-slate-200 hover:bg-slate-900 focus-visible:ring-cyan-400",
-  ghost:
-    "text-slate-300 hover:bg-slate-900 hover:text-slate-50 focus-visible:ring-cyan-400",
+    "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
+  ghost: "hover:bg-accent hover:text-accent-foreground",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs",
-  default: "h-9 px-4 text-sm",
+  sm: "h-8 rounded-md px-3 text-xs",
+  default: "h-9 px-4 py-2 text-sm",
+  icon: "h-9 w-9",
 };
 
 export function Button({
@@ -34,7 +34,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex shrink-0 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
         variants[variant],
         sizes[size],
         className,

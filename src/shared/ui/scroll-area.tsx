@@ -8,7 +8,7 @@ export function ScrollArea({
   return (
     <div
       className={cn(
-        "min-h-0 overflow-auto overscroll-contain [scrollbar-color:#94a3b8_transparent]",
+        "min-h-0 overflow-auto overscroll-contain [scrollbar-color:hsl(var(--muted-foreground))_transparent]",
         className,
       )}
       {...props}

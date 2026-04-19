@@ -7,7 +7,7 @@ function loadMermaid() {
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: "strict",
-      theme: "neutral",
+      theme: "dark",
     });
 
     return mermaid;
@@ -131,7 +131,7 @@ export function MermaidBlock({ chart }: MermaidBlockProps) {
   if (error) {
     return (
       <div
-        className="not-prose my-5 rounded border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+        className="not-prose my-5 rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive-foreground"
         role="alert"
       >
         <div className="font-semibold">Mermaid render error</div>
@@ -145,7 +145,7 @@ export function MermaidBlock({ chart }: MermaidBlockProps) {
   if (isRendering) {
     return (
       <div
-        className="not-prose my-5 rounded border border-slate-200 bg-white p-4 text-sm text-slate-500"
+        className="not-prose my-5 rounded-md border bg-muted/50 p-4 text-sm text-muted-foreground"
         aria-live="polite"
       >
         Rendering Mermaid diagram...
@@ -155,7 +155,7 @@ export function MermaidBlock({ chart }: MermaidBlockProps) {
 
   return (
     <div
-      className="mermaid not-prose my-5 overflow-x-auto rounded border border-slate-200 bg-white p-4"
+      className="mermaid not-prose my-5 overflow-x-auto rounded-md border bg-background p-4"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );

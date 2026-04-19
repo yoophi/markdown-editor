@@ -4,12 +4,13 @@ import { vim } from "@replit/codemirror-vim";
 import CodeMirror from "@uiw/react-codemirror";
 import { useMemo } from "react";
 import { useEditorStore } from "../../../entities/document";
+import { Badge } from "../../../shared/ui";
 
 const editorTheme = EditorView.theme({
   "&": {
     height: "100%",
-    backgroundColor: "#0f172a",
-    color: "#e2e8f0",
+    backgroundColor: "hsl(var(--background))",
+    color: "hsl(var(--foreground))",
     fontSize: "14px",
   },
   ".cm-scroller": {
@@ -20,21 +21,21 @@ const editorTheme = EditorView.theme({
     padding: "18px 0",
   },
   ".cm-gutters": {
-    backgroundColor: "#0f172a",
-    borderRight: "1px solid #1e293b",
-    color: "#64748b",
+    backgroundColor: "hsl(var(--background))",
+    borderRight: "1px solid hsl(var(--border))",
+    color: "hsl(var(--muted-foreground))",
   },
   ".cm-activeLine": {
-    backgroundColor: "#172033",
+    backgroundColor: "hsl(var(--muted) / 0.5)",
   },
   ".cm-activeLineGutter": {
-    backgroundColor: "#172033",
+    backgroundColor: "hsl(var(--muted) / 0.5)",
   },
   ".cm-selectionBackground": {
-    backgroundColor: "#155e75 !important",
+    backgroundColor: "hsl(var(--primary) / 0.2) !important",
   },
   ".cm-cursor": {
-    borderLeftColor: "#67e8f9",
+    borderLeftColor: "hsl(var(--primary))",
   },
 });
 
@@ -54,14 +55,17 @@ export function EditorPane() {
   );
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-col border-r border-slate-800">
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-300">
+    <section className="flex min-h-0 min-w-0 flex-col border-r">
+      <div className="flex h-10 shrink-0 items-center justify-between border-b bg-muted/50 px-4">
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Editor
         </h2>
-        <span className="rounded border border-slate-700 px-2 py-0.5 font-mono text-[11px] text-slate-400">
+        <Badge
+          variant="outline"
+          className="font-mono text-[11px] text-muted-foreground"
+        >
           {vimEnabled ? "VIM ON" : "VIM OFF"}
-        </span>
+        </Badge>
       </div>
       <div className="min-h-[320px] flex-1 overflow-hidden">
         <CodeMirror

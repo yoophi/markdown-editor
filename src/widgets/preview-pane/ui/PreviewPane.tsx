@@ -51,15 +51,15 @@ export function PreviewPane() {
   const markdown = useEditorStore((state) => state.markdown);
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-col bg-slate-50 text-slate-950">
-      <div className="flex h-10 shrink-0 items-center border-b border-slate-200 bg-white px-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+    <section className="flex min-h-0 min-w-0 flex-col bg-card text-card-foreground">
+      <div className="flex h-10 shrink-0 items-center border-b bg-muted/50 px-4">
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Preview
         </h2>
       </div>
 
       <ScrollArea className="min-h-[320px] flex-1 px-5 py-6 sm:px-7">
-        <article className="prose prose-slate max-w-none prose-pre:border prose-pre:border-slate-200 prose-pre:bg-slate-900 prose-pre:text-slate-100 prose-code:before:content-none prose-code:after:content-none">
+        <article className="prose prose-invert max-w-none prose-pre:border prose-pre:border-border prose-pre:bg-muted prose-pre:text-foreground prose-code:before:content-none prose-code:after:content-none">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[[rehypeSanitize, markdownSanitizeSchema]]}
